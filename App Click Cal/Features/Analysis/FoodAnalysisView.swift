@@ -8,9 +8,9 @@ struct FoodAnalysisView: View {
     @State private var imageURL : String = ""
     @State private var dummyImageURL : String = ""
     
-    init(openAIService: OpenAIService, foodHistoryService: FoodHistoryService) {
+    init(GeminiService: GeminiService, foodHistoryService: FoodHistoryService) {
         _viewModel = StateObject(wrappedValue: FoodAnalysisViewModel(
-            openAIService: openAIService,
+            GeminiService: GeminiService,
             foodHistoryService: foodHistoryService
         ))
     }

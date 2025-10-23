@@ -9,22 +9,22 @@ import SwiftUI
 
 @main
 struct App_Click_CalApp: App {
-    private let openAIService: OpenAIService
+    private let GeminiService: GeminiService
     private let foodHistoryService: FoodHistoryService
     
     init() {
         // Temporarily hardcode the API key for testing
-        let apiKey = "Attached-In-Email"
-        
+//        let apiKey = "Attached-In-Email"
+        let apiKey = "AIzaSyBDER5T_AERkveeHox9aeqCOFIDNOpSjPo"
         // Initialize services
-        self.openAIService = OpenAIService(apiKey: apiKey)
+        self.GeminiService = App_Click_Cal.GeminiService(apiKey: apiKey)
         self.foodHistoryService = FoodHistoryService()
         
         // Print API key status for debugging (don't print the actual key)
         if apiKey.isEmpty {
-            print("Warning: OpenAI API key is not configured")
+            print("Warning: Gemini API key is not configured")
         } else {
-            print("OpenAI API key is configured")
+            print("Gemini API key is configured")
         }
     }
     
@@ -32,7 +32,7 @@ struct App_Click_CalApp: App {
         WindowGroup {
             TabView {
                 FoodAnalysisView(
-                    openAIService: openAIService,
+                    GeminiService: GeminiService,
                     foodHistoryService: foodHistoryService
                 )
                 .tabItem {
@@ -40,7 +40,7 @@ struct App_Click_CalApp: App {
                 }
                 
                 FoodHistoryView(
-                    openAIService: openAIService,
+                    GeminiService: GeminiService,
                     foodHistoryService: foodHistoryService
                 )
                 .tabItem {

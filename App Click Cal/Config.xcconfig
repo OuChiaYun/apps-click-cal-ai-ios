@@ -1,5 +1,5 @@
 // OpenAI API Configuration
-OPENAI_API_KEY = open-api-key
+OPENAI_API_KEY = "AIzaSyBDER5T_AERkveeHox9aeqCOFIDNOpSjPo"
 
 // Add this to your project's build settings:
 // 1. Select your project in Xcode
